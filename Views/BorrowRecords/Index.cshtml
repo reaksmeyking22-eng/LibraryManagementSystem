@@ -1,0 +1,123 @@
+﻿@model IEnumerable<LibraryManagementSystem.Models.BorrowRecord>
+
+@{
+    ViewData["Title"] = "Borrow Records";
+}
+
+<div class="container mt-4">
+    <h2>Borrow Records Management</h2>
+    <p>Track all borrowed and returned books here.</p>
+
+    <a href="/BorrowRecords/Create" class="btn btn-primary mb-3">
+        + Borrow a Book
+    </a>
+
+    <a href="/BorrowRecords/Overdue" class="btn btn-danger mb-3">
+        View Overdue Books
+    </a>
+
+    
+    <form action="/BorrowRecords/Index" method="get" class="row mb-3">
+        <div class="col-md-5">
+            <input type="text"
+                   name="searchString"
+                   value="@ViewBag.SearchString"
+                   class="form-control"
+                   placeholder="Search borrower name or phone..." />
+        </div>
+
+        <div class="col-md-2">
+            <button type="submit" class="btn btn-primary">
+                Search
+            </button>
+        </div>
+
+        <div class="col-md-2">
+            <a href="/BorrowRecords" class="btn btn-secondary">
+                Clear
+            </a>
+        </div>
+    </form>
+
+
+    <table class="table table-bordered table-striped">
+        <thead class="table-dark">
+            <tr>
+                <th>ID</th>
+                <th>Borrower</th>
+                <th>Phone</th>
+                <th>Book</th>
+                <th>Borrow Date</th>
+                <th>Due Date</th>
+                <th>Return Date</th>
+                <th>Status</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            @if (Model != null && Model.Any())
+            {
+                @foreach (var item in Model)
+                {
+                    <tr>
+                        <td>@item.Id</td>
+                        <td>@item.BorrowerName</td>
+                        <td>@item.BorrowerPhone</td>
+                        <td>@item.Book?.Title</td>
+                        <td>@item.BorrowDate.ToString("yyyy-MM-dd")</td>
+                        <td>@item.DueDate.ToString("yyyy-MM-dd")</td>
+
+                        <td>
+                            @(item.ReturnDate.HasValue
+                                ? item.ReturnDate.Value.ToString("yyyy-MM-dd")
+                                : "Not returned")
+                        </td>
+
+                        <td>
+                            @if (item.Status == "Returned")
+                            {
+                                <span class="badge bg-success">Returned</span>
+                            }
+                            else if (item.DueDate.Date < DateTime.Today)
+                            {
+                                <span class="badge bg-danger">Overdue</span>
+                            }
+                            else
+                            {
+                                <span class="badge bg-warning text-dark">Borrowed</span>
+                            }
+                        </td>
+
+                        <td>
+                            @if (item.Status == "Borrowed")
+                            {
+                                <form action="/BorrowRecords/Return/@item.Id"
+                                      method="post">
+                                    @Html.AntiForgeryToken()
+
+                                    <button type="submit"
+                                            class="btn btn-success btn-sm">
+                                        Return
+                                    </button>
+                                </form>
+                            }
+                            else
+                            {
+                                <span class="text-success">Completed</span>
+                            }
+                        </td>
+                    </tr>
+                }
+            }
+            else
+            {
+                <tr>
+                    <td colspan="9" class="text-center">
+                        No borrow records found.
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

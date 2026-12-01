@@ -1,0 +1,45 @@
+@model LibraryManagementSystem.Models.Category
+
+@{
+    ViewData["Title"] = "Create Category";
+}
+
+<div class="container mt-4">
+    <h2>Add New Category</h2>
+    <hr />
+
+    <div class="row">
+        <div class="col-md-6">
+            <form asp-action="Create" method="post">
+                <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+                <div class="mb-3">
+                    <label asp-for="CategoryName" class="form-label">
+                        Category Name
+                    </label>
+                    <input asp-for="CategoryName" class="form-control"
+                           placeholder="Enter category name" />
+                    <span asp-validation-for="CategoryName"
+                          class="text-danger"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="Description" class="form-label">
+                        Description
+                    </label>
+                    <textarea asp-for="Description" class="form-control"
+                              rows="3" placeholder="Enter description"></textarea>
+                </div>
+
+                <button type="submit" class="btn btn-success">
+                    Save Category
+                </button>
+
+                <a asp-action="Index" class="btn btn-secondary">
+                    Back to List
+                </a>
+            </form>
+        </div>
+    </div>
+</div>
+

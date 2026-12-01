@@ -1,0 +1,140 @@
+﻿@model IEnumerable<LibraryManagementSystem.Models.Book>
+
+@{
+    ViewData["Title"] = "Book List";
+}
+
+<div class="container mt-4">
+    <h2>Book Management</h2>
+    <p>Manage all books in your library here.</p>
+
+    @if (TempData["ErrorMessage"] != null)
+    {
+        <div class="alert alert-danger alert-dismissible fade show">
+            @TempData["ErrorMessage"]
+
+            <button type="button"
+                    class="btn-close"
+                    data-bs-dismiss="alert">
+            </button>
+        </div>
+    }
+
+    <a href="/Books/Create" class="btn btn-primary mb-3">
+        + Add New Book
+    </a>
+
+    <form method="get" action="/Books/Index" class="row mb-3">
+        <div class="col-md-5 mb-2">
+            <input type="text"
+                   name="searchString"
+                   value="@ViewBag.SearchString"
+                   class="form-control"
+                   placeholder="Search by title or author..." />
+        </div>
+
+        <div class="col-md-4 mb-2">
+            <select name="categoryId"
+                    class="form-select"
+                    asp-items="ViewBag.Categories">
+                <option value="">All Categories</option>
+            </select>
+        </div>
+
+        <div class="col-md-3 mb-2">
+            <button type="submit" class="btn btn-success">
+                Search / Filter
+            </button>
+
+            <a href="/Books/Index" class="btn btn-secondary">
+                Reset
+            </a>
+        </div>
+    </form>
+
+    <table class="table table-bordered table-striped">
+        <thead class="table-dark">
+            <tr>
+                <th>ID</th>
+                <th>Title</th>
+                <th>Author</th>
+                <th>ISBN</th>
+                <th>Published Year</th>
+                <th>Category</th>
+                <th>Quantity</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            @if (Model != null && Model.Any())
+            {
+                @foreach (var item in Model)
+                {
+                    <tr>
+                        <td>@item.Id</td>
+                        <td>@item.Title</td>
+                        <td>@item.Author</td>
+                        <td>@item.ISBN</td>
+                        <td>@item.PublishedYear</td>
+                        <td>@item.Category?.CategoryName</td>
+                        <td>@item.Quantity</td>
+
+                        <td>
+                            <a href="/Books/Details/@item.Id"
+                               class="btn btn-info btn-sm">Details</a>
+
+                            <a href="/Books/Edit/@item.Id"
+                               class="btn btn-warning btn-sm">Edit</a>
+
+                            <a href="/Books/Delete/@item.Id"
+                               class="btn btn-danger btn-sm">Delete</a>
+                        </td>
+                    </tr>
+                }
+            }
+            else
+            {
+                <tr>
+                    <td colspan="8" class="text-center">
+                        No books found.
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+
+    @* Pagination *@
+    @if (ViewBag.TotalPages > 1)
+    {
+        <nav class="mt-4">
+            <ul class="pagination justify-content-center">
+
+                <li class="page-item @(ViewBag.CurrentPage <= 1 ? "disabled" : "")">
+                    <a class="page-link"
+                       href="/Books/Index?pageNumber=@(ViewBag.CurrentPage - 1)&searchString=@ViewBag.SearchString&categoryId=@ViewBag.CategoryId">
+                        Previous
+                    </a>
+                </li>
+
+                @for (int i = 1; i <= ViewBag.TotalPages; i++)
+                {
+                    <li class="page-item @(ViewBag.CurrentPage == i ? "active" : "")">
+                        <a class="page-link"
+                           href="/Books/Index?pageNumber=@i&searchString=@ViewBag.SearchString&categoryId=@ViewBag.CategoryId">
+                            @i
+                        </a>
+                    </li>
+                }
+
+                <li class="page-item @(ViewBag.CurrentPage >= ViewBag.TotalPages ? "disabled" : "")">
+                    <a class="page-link"
+                       href="/Books/Index?pageNumber=@(ViewBag.CurrentPage + 1)&searchString=@ViewBag.SearchString&categoryId=@ViewBag.CategoryId">
+                        Next
+                    </a>
+                </li>
+
+            </ul>
+        </nav>
+    }
+</div>

@@ -1,0 +1,59 @@
+@model IEnumerable<LibraryManagementSystem.Models.Category>
+
+@{
+    ViewData["Title"] = "Category List";
+}
+
+<div class="container mt-4">
+
+    <h2>Category Management</h2>
+    <p>Manage all book categories here.</p>
+
+    <a href="/Categories/Create" class="btn btn-primary mb-3">
+        + Add New Category
+    </a>
+
+    <table class="table table-bordered table-striped">
+        <thead class="table-dark">
+            <tr>
+                <th>ID</th>
+                <th>Category Name</th>
+                <th>Description</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            @if (Model != null && Model.Any())
+            {
+                @foreach (var item in Model)
+                {
+                    <tr>
+                        <td>@item.Id</td>
+                        <td>@item.CategoryName</td>
+                        <td>@item.Description</td>
+                        <td>
+                            <a href="/Categories/Details/@item.Id"
+                               class="btn btn-info btn-sm">Details</a>
+
+                            <a href="/Categories/Edit/@item.Id"
+                               class="btn btn-warning btn-sm">Edit</a>
+
+                            <a href="/Categories/Delete/@item.Id"
+                               class="btn btn-danger btn-sm">Delete</a>
+                        </td>
+                    </tr>
+                }
+            }
+            else
+            {
+                <tr>
+                    <td colspan="4" class="text-center">
+                        No categories found.
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+
+</div>

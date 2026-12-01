@@ -1,0 +1,98 @@
+﻿@{
+    ViewData["Title"] = "Dashboard";
+}
+
+<div class="container mt-4">
+
+    <h2>📚 Library Dashboard</h2>
+    <p class="text-muted">Welcome to the Library Management System.</p>
+
+    <hr />
+
+    <div class="row g-4">
+
+        <div class="col-md-4">
+            <div class="card text-white bg-primary shadow">
+                <div class="card-body">
+                    <h5>Total Books</h5>
+                    <h2>@ViewBag.TotalBooks</h2>
+                    <p>Different book titles</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card text-white bg-success shadow">
+                <div class="card-body">
+                    <h5>Total Categories</h5>
+                    <h2>@ViewBag.TotalCategories</h2>
+                    <p>Book categories</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card text-white bg-warning shadow">
+                <div class="card-body">
+                    <h5>Borrowed Books</h5>
+                    <h2>@ViewBag.BorrowedBooks</h2>
+                    <p>Currently borrowed records</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card text-white bg-info shadow">
+                <div class="card-body">
+                    <h5>Returned Books</h5>
+                    <h2>@ViewBag.ReturnedBooks</h2>
+                    <p>Completed return records</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card text-white bg-dark shadow">
+                <div class="card-body">
+                    <h5>Available Copies</h5>
+                    <h2>@ViewBag.AvailableCopies</h2>
+                    <p>Copies available for borrowing</p>
+                </div>
+            </div>
+        </div>
+
+        
+        <div class="col-md-4">
+            <div class="card text-white bg-danger shadow">
+                <div class="card-body">
+                    <h5>Overdue Books</h5>
+                    <h2>@ViewBag.OverdueBooks</h2>
+                    <p>Books past their due date</p>
+                </div>
+            </div>
+        </div>
+
+
+    </div>
+
+    <hr class="mt-4" />
+
+    <h4>Quick Actions</h4>
+
+    <a href="/Categories" class="btn btn-primary m-1">
+        Manage Categories
+    </a>
+
+    <a href="/Books" class="btn btn-success m-1">
+        Manage Books
+    </a>
+
+    <a href="/BorrowRecords" class="btn btn-warning m-1">
+        Borrow Records
+    </a>
+
+    <a href="/BorrowRecords/Create" class="btn btn-info m-1">
+        Borrow a Book
+    </a>
+
+</div>

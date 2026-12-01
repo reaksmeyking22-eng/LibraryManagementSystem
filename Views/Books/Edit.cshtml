@@ -1,0 +1,97 @@
+﻿@model LibraryManagementSystem.Models.Book
+
+@{
+    ViewData["Title"] = "Edit Book";
+}
+
+<div class="container mt-4">
+    <h2>Edit Book</h2>
+    <hr />
+
+    <div class="row">
+        <div class="col-md-6">
+
+            <form action="/Books/Edit/@Model.Id" method="post">
+                @Html.AntiForgeryToken()
+
+                <input type="hidden" asp-for="Id" />
+
+                <div asp-validation-summary="ModelOnly"
+                     class="text-danger mb-3"></div>
+
+                <div class="mb-3">
+                    <label asp-for="Title" class="form-label">
+                        Book Title
+                    </label>
+                    <input asp-for="Title" class="form-control" />
+                    <span asp-validation-for="Title"
+                          class="text-danger"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="Author" class="form-label">
+                        Author
+                    </label>
+                    <input asp-for="Author" class="form-control" />
+                    <span asp-validation-for="Author"
+                          class="text-danger"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="ISBN" class="form-label">
+                        ISBN
+                    </label>
+                    <input asp-for="ISBN" class="form-control" />
+                    <span asp-validation-for="ISBN"
+                          class="text-danger"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="PublishedYear" class="form-label">
+                        Published Year
+                    </label>
+                    <input asp-for="PublishedYear"
+                           type="number"
+                           class="form-control" />
+                    <span asp-validation-for="PublishedYear"
+                          class="text-danger"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="Quantity" class="form-label">
+                        Quantity
+                    </label>
+                    <input asp-for="Quantity"
+                           type="number"
+                           min="0"
+                           class="form-control" />
+                    <span asp-validation-for="Quantity"
+                          class="text-danger"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="CategoryId" class="form-label">
+                        Category
+                    </label>
+                    <select asp-for="CategoryId"
+                            asp-items="ViewBag.CategoryId"
+                            class="form-select">
+                        <option value="">-- Select Category --</option>
+                    </select>
+                    <span asp-validation-for="CategoryId"
+                          class="text-danger"></span>
+                </div>
+
+                <button type="submit" class="btn btn-primary">
+                    Update Book
+                </button>
+
+                <a href="/Books/Index" class="btn btn-secondary">
+                    Back to List
+                </a>
+
+            </form>
+
+        </div>
+    </div>
+</div>
